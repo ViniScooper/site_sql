@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprenda SQL Interativo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Aprenda SQL Interativo</h1>
+        <nav>
+            <button id="btn-teoria">Teoria</button>
+            <button id="btn-modelo">Modelo Relacional</button>
+            <button id="btn-tabelas">Dados das Tabelas</button>
+            <button id="btn-exercicios">Exercícios</button>
+            <button id="btn-lista-exercicios">Lista de Exercícios</button>
+            <button id="btn-simulado">Simulado</button>
+            <a href="oracle.html"> <button>oracle</button></a>
+
+        </nav>
+    </header>
+    <main>
+       
+
+        <section id="teoria" class="ativo">
+            <!-- Conteúdo de teoria será inserido pelo JS -->
+        </section>
+        <section id="modelo" class="">
+            <!-- Diagrama relacional será inserido pelo JS -->
+        </section>
+        <section id="tabelas" class="">
+            <!-- Dados das tabelas serão inseridos pelo JS -->
+        </section>
+        <section id="exercicios" class="">
+            <div id="enunciado"></div>
+            <textarea id="sql-input" placeholder="Digite seu comando SQL aqui..."></textarea>
+            <button id="executar-sql">Executar</button>
+            <button id="ver-resposta">Ver Resposta</button>
+            <button id="proximo-exercicio" style="display:none;">Próximo Exercício</button>
+            <div id="resultado"></div>
+        </section>
+        <section id="lista-exercicios" class="">
+            <!-- Lista de exercícios será inserida pelo JS -->
+        </section>
+        <section id="simulado" class="">
+            <div id="simulado-container">
+                <div id="simulado-inicio">
+                    <h2>🎯 Mini Simulado SQL</h2>
+                    <div class="simulado-info">
+                        <div class="info-item">
+                            <span class="info-icon">📝</span>
+                            <span>10 questões de SQL</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⏱️</span>
+                            <span>15 minutos para completar</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">✅</span>
+                            <span>Correção automática</span>
+                        </div>
+                    </div>
+                    <button id="btn-iniciar-simulado" class="btn-principal">Iniciar Simulado</button>
+                </div>
+                
+                <div id="simulado-questao" style="display: none;">
+                    <div class="simulado-header">
+                        <div class="timer-container">
+                            <span class="timer-icon">⏰</span>
+                            <span id="timer">15:00</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div id="progress-fill"></div>
+                            </div>
+                            <span id="questao-atual">1</span>/<span id="total-questoes">10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="questao-container">
+                        <div id="questao-enunciado"></div>
+                        <div id="questao-opcoes"></div>
+                        <div class="questao-actions">
+                            <button id="btn-proxima-questao" class="btn-principal">Próxima Questão</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="simulado-resultado" style="display: none;">
+                    <div class="resultado-header">
+                        <h2>🏆 Resultado do Simulado</h2>
+                    </div>
+                    <div class="resultado-stats">
+                        <div class="stat-card acertos">
+                            <div class="stat-number" id="total-acertos">0</div>
+                            <div class="stat-label">Acertos</div>
+                        </div>
+                        <div class="stat-card erros">
+                            <div class="stat-number" id="total-erros">0</div>
+                            <div class="stat-label">Erros</div>
+                        </div>
+                        <div class="stat-card percentual">
+                            <div class="stat-number" id="percentual-acerto">0%</div>
+                            <div class="stat-label">Aproveitamento</div>
+                        </div>
+                    </div>
+                    <div class="resultado-detalhes">
+                        <h3>📋 Resumo das Questões</h3>
+                        <div id="lista-resultados"></div>
+                    </div>
+                    <div class="resultado-actions">
+                        <button id="btn-novo-simulado" class="btn-principal">Fazer Novo Simulado</button>
+                        <button id="btn-voltar-inicio" class="btn-secundario">Voltar ao Início</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Desenvolvido para estudo de SQL</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
